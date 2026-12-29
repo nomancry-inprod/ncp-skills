@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires terminal access; internet access for initial install; a C99 compiler (Clang, GCC, MSVC, or Zig) for run/build/test/fuzz.
 metadata:
   author: nomancry-inprod
-  version: "3.6.0"
+  version: "4.0.0"
 ---
 
 # Nomancry (`nc`) Setup & Project Configuration
@@ -28,13 +28,14 @@ irm https://raw.githubusercontent.com/nomancry-inprod/setup-nc/main/install.ps1 
 **Package managers / source:**
 - Homebrew: `brew install nomancry-inprod/tap/nc`
 - Scoop (Windows): `scoop bucket add nomancry-inprod https://github.com/nomancry-inprod/scoop-bucket && scoop install nc`
-- Cargo (from source): `cargo install --locked --git https://github.com/nomancry-inprod/nomancry --tag v3.6.0 nc`
+- Cargo (from source): `cargo install --locked --git https://github.com/nomancry-inprod/nomancry --tag v4.0.0 nc`
 
 ## 2. Verify C Compiler & Environment
 
 - `nc check`, `nc audit`, and `nc fmt` work without a C compiler.
 - `nc run`, `nc build`, `nc test`, and `nc fuzz` require Clang, GCC, MSVC, or Zig (`CC` overrides detection).
 - Run `nc doctor` to inspect compiler and toolchain health.
+- **Global cache:** `nc` stores incremental check/test caches in `NC_CACHE_DIR` (defaults to `%LOCALAPPDATA%\nc\cache` on Windows or `~/.cache/nc` on Linux/macOS).
 
 ## 3. Initialize a Project
 
@@ -49,6 +50,7 @@ Minimal `nc.toml`:
 [package]
 name = "my_app"
 version = "0.1.0"
+nc_version = "4.0.0"   # optional: warns on mismatch; NC_AUTO_INSTALL=1 installs
 entry = "src/main.nc"
 
 [policy]
@@ -72,7 +74,7 @@ allow_hosts = ["127.0.0.1", "localhost"]
 ```yaml
 - uses: nomancry-inprod/setup-nc@main
   with:
-    version: "v3.6.0"
+    version: "v4.0.0"
     verify-sha256: "true"
     audit-pr: "true"
     audit-base-ref: "origin/main"

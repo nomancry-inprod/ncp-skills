@@ -2,10 +2,10 @@
 name: nc-tooling
 description: Use the Nomancry (nc) CLI toolchain, MCP server (17 tools), LSP, DAP, bindgen, scaffolding, fuzzing, formal proving, and benchmarking workflows. Use when checking, formatting, testing, fuzzing, proving, auditing, scaffolding, generating C bindings, or integrating nc mcp with AI agents.
 license: MIT
-compatibility: Requires nc v3.6.0+.
+compatibility: Requires nc v4.0.0+.
 metadata:
   author: nomancry-inprod
-  version: "3.6.0"
+  version: "4.0.0"
 ---
 
 # Nomancry (`nc`) Tooling & AI-Agent Loop
@@ -20,7 +20,11 @@ nc fmt src/main.nc
 nc test
 nc fuzz
 nc prove src/main.nc
+nc verify --max-states 10000 --ai src/main.nc
 ```
+
+- **`nc verify`:** bounded BFS concurrent state-space model checker (`--max-states <N>`, `--ai`).
+- **Incremental caching:** reuses `.pass` test-skip caches and function-level `fn-check/<sha256>.ok` caches under `NC_CACHE_DIR`.
 
 ## 2. Scaffolding & C FFI Generation
 

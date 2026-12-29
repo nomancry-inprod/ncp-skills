@@ -2,10 +2,10 @@
 name: nc-lang
 description: Write, refactor, and debug idiomatic Nomancry (.nc) source code with static capabilities, linear types, secret/untrusted taint tracking, contracts, and no_heap checks. Use when authoring or fixing .nc files, diagnosing E2xx compiler errors, or using built-in stdlib modules.
 license: MIT
-compatibility: Requires nc v3.6.0+.
+compatibility: Requires nc v4.0.0+.
 metadata:
   author: nomancry-inprod
-  version: "3.6.0"
+  version: "4.0.0"
 ---
 
 # Nomancry (`nc`) Language & Safety Guide
@@ -31,7 +31,7 @@ Functions must declare every side effect transitively:
 - Crypto & AI: `Crypto.Rng`, `Crypto.KeyStore`, `Crypto.HardwareKey`, `AI.Infer`, `AI.Embed`, `AI.Tool`, `Human.Approve`, `Deception.Alert`, `Deception.Tarpit`
 - Scoped targets narrow permissions: `FS.Read("./public/*")`, `Net.Https("api.example.com")`, `FFI("sqlite3")`
 
-If `nc check` reports `E204_MISSING_CAPABILITY`, add the minimum required capability to `uses [...]` (and verify `[policy]` in `nc.toml`).
+If `nc check` reports `E204_MISSING_CAPABILITY`, add the minimum required capability to `uses [...]` (and verify `[policy]` in `nc.toml`). Unknown capability names (`E206_UNKNOWN_CAPABILITY`) include Levenshtein `"did you mean ...?"` hints in terminal and `--ai` JSON output.
 
 ## 3. Core Safety Types
 
@@ -56,6 +56,18 @@ pub fn page_count(rows: i64) -> i64
 
 - Supported derives: `#[derive(Json, OpenApi, Validate, Default, Hash, Ord, Row)]`
 - Built-in zero-import stdlib modules (15): `http_server`, `nc_reflex`, `env_config`, `http_security_headers`, `health_probe`, `idempotency_store`, `json_codec`, `http_router`, `cors_policy`, `http_problem`, `obs_log`, `openapi`, `pagination`, `rate_limit`, `cli_args`.
+
+## 5. `v4.0.0` Language & Runtime Features
+
+- **`defer <stmt>`:** contextual keyword executing cleanup statements in **LIFO** order on normal scope exit, `break`/`continue`, early `return`, and `?` propagation.
+- **Deterministic mocks (`provide`):** run code under thread-local mock capability handlers:
+  ```nc
+  provide { MemFs, FakeClock, MemEnv } {
+      // test logic using nc_fakeclock_set/advance and nc_memenv_set/reset
+  }
+  ```
+- **Native child processes:** pass argv as a vector to `proc_exec` or `proc_spawn` (direct `CreateProcessW` on Windows, `posix_spawnp` on POSIX; no shell/PowerShell wrapper). Use `proc_stop` to stop/collect a child by its NC token, and `fs_rmdir` to remove directories.
+- **Fast string builder:** C99 runtime uses headered `nc_strbuf_t` (geometric `cap *= 2` growth) and AVX2-accelerated `nc_str_find_needle` for fast string operations.
 
 ## Deep Reference
 
