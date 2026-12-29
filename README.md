@@ -1,4 +1,4 @@
-# `ncp-skills` — AI Agent Skills for Nomancry (`nc`)
+# `ncp-skills`: AI Agent Skills for Nomancry (`nc`)
 
 Structured, zero-fluff [`SKILL.md`](https://agentskills.io) guides and `llms.txt` index designed for AI coding agents (Claude Code, Codex, Antigravity, Gemini CLI, Cursor) working with **Nomancry (`nc`)** and the 12-repository `nomancry-inprod` ecosystem.
 

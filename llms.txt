@@ -10,7 +10,7 @@
 - [nc-release-security](skills/nc-release-security/SKILL.md): ML-DSA-65 signed registry, default-on `nc lock` verification (`E266`), `nc cap-diff`, `nc attest`, `--hardened`, `--os-sandbox`, `-DNC_NO_HEAP=1`.
 
 ## Upstream Ecosystem
-- `nomancry-inprod/nomancry` — Compiler & runtime (`v3.6.0+`)
-- `nomancry-inprod/registry` — ML-DSA-65 signed package index
-- `nomancry-inprod/setup-nc` — Installer & GitHub Action (`audit-pr` gate)
+- `nomancry-inprod/nomancry`: Compiler & runtime (`v3.6.0+`)
+- `nomancry-inprod/registry`: ML-DSA-65 signed package index
+- `nomancry-inprod/setup-nc`: Installer & GitHub Action (`audit-pr` gate)
 - `nomancry-inprod/homebrew-tap` / `nomancry-inprod/scoop-bucket`

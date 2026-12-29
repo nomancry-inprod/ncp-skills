@@ -13,7 +13,7 @@ metadata:
 ## 1. ML-DSA-65 Package Signing & Verification
 
 - Generate signing key: `nc keygen` (stores key at `~/.nc/keys/mldsa65.key`).
-- Publish signed `schema = 2` record: `nc publish` (immutable — never overwrite published records).
+- Publish signed `schema = 2` record: `nc publish` (immutable; never overwrite published records).
 - Verify an entire registry index:
   ```sh
   nc registry verify --registry ./registry --require-signature --legacy-allowlist ./registry/legacy-records.txt
