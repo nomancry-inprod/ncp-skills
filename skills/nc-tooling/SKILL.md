@@ -1,0 +1,45 @@
+---
+name: nc-tooling
+description: Use the Nomancry (nc) CLI toolchain, MCP server (17 tools), LSP, DAP, bindgen, scaffolding, fuzzing, formal proving, and benchmarking workflows. Use when checking, formatting, testing, fuzzing, proving, auditing, scaffolding, generating C bindings, or integrating nc mcp with AI agents.
+license: MIT
+compatibility: Requires nc v3.6.0+.
+metadata:
+  author: nomancry-inprod
+  version: "3.6.0"
+---
+
+# Nomancry (`nc`) Tooling & AI-Agent Loop
+
+## 1. Fast AI Edit → Verify Loop
+
+Always use `--ai` for structured JSON diagnostics with `suggested_patch`:
+
+```sh
+nc check --ai src/main.nc
+nc fmt src/main.nc
+nc test
+nc fuzz
+nc prove src/main.nc
+```
+
+## 2. Scaffolding & C FFI Generation
+
+- **Backend scaffolds:** `nc make model <Name>`, `nc make controller <Name>`, `nc make migration <Name>`
+- **C header → `.nc` bindings:** `nc bindgen <header.h> --lib <id>` emits capability-gated `extern fn ... uses [FFI("<id>")]`.
+- **Benchmarks:** `nc bench` discovers zero-arg `bench_*` functions, supports JSON baselines and regression thresholds.
+
+## 3. Capability Auditing & Autonomy Gate
+
+```sh
+nc audit --diff --autonomy-gate old.nc new.nc
+```
+
+- Exit `0`: `auto_approve: true` (no new capabilities / safe to merge).
+- Exit `2`: escalation required (human review needed).
+- Exit `1`: parse or IO error.
+
+## 4. `nc mcp` Server (17 Built-in Tools)
+
+Start via `nc mcp` (stdio JSON-RPC 2.0). Prefer `nc_context_pack` before editing large modules and `nc_check` for sub-2ms validation.
+
+See [`references/mcp-tools.md`](references/mcp-tools.md) for the complete 17-tool catalog.
