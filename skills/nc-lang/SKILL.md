@@ -83,6 +83,13 @@ pub fn page_count(rows: i64) -> i64
 - **Zero-hop direct `await` vs concurrent `spawn`:** direct `await foo(args)` (when `foo` does not return `Task[T]`) executes directly on the current thread with zero heap allocation or thread-pool hop. Use `let t = spawn foo(args); ...; await t` whenever you want parallel execution on the work-stealing pool.
 - **O(1) `http_server` reactor:** `httpd_serve` uses `epoll` on Linux and `kqueue` on macOS/BSD (with `poll()`/`WSAPoll()` fallback on Windows), with zero `epoll_ctl` syscalls per keep-alive request and batched 64-event `epoll_wait` in `nc_reactor_poll*`.
 
+## 6. Post-`v4.4.0` `main` Features (Unreleased)
+
+Available on `nomancry` `main` after `v4.4.0` (landed through PR #86):
+
+- **Pythonic syntax:** `with` context manager (contextual keyword backed by `defer`), list comprehensions and range comprehensions, UB-free type-aware negative indexing for `vec[T]`, map/dict literals (`{ k: v, ... }`), pure-const default parameters and keyword arguments, and tuple return types, literals, and `let` destructuring.
+- **Runtime performance (Waves 1-8):** stack-formatted literal keys, hash reuse across `get`/`set`, speculative JSON fast paths with safe fallback, runtime CPUID AES-NI dispatch, inline-metadata string slab, fused map slot upsert, and single-load SwissTable group probes.
+
 ## Deep Reference
 
 For the diagnostic code lookup table (`E203`–`E270`, `E4101`–`E4106`) and fixes, read [`references/diagnostics.md`](references/diagnostics.md) when resolving compiler errors.
