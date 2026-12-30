@@ -67,7 +67,7 @@ pub fn page_count(rows: i64) -> i64
   }
   ```
 - **Native child processes:** pass argv as a vector to `proc_exec` or `proc_spawn` (direct `CreateProcessW` on Windows, `posix_spawnp` on POSIX; no shell/PowerShell wrapper). Use `proc_stop` to stop/collect a child by its NC token, and `fs_rmdir` to remove directories.
-- **Fast string builder:** C99 runtime uses headered `nc_strbuf_t` (geometric `cap *= 2` growth) and AVX2-accelerated `nc_str_find_needle` for fast string operations.
+- **Fast string builder (`StrBuf`):** use opaque-handle builtins `sb_new()`, `sb_with_cap(cap)`, `sb_reserve(sb, n)`, `sb_append(sb, s)`, `sb_append_i64(sb, n)`, `sb_len(sb)`, `sb_reset(sb)`, `sb_finish(sb)` (zero-copy into `nc_str`), and `sb_free(sb)` (pair with `defer sb_free(sb)`). String-literal `sb_append` lowers to compile-time-length `nc_sb_append_lit`. C99 runtime also uses AVX2-accelerated `nc_str_find_needle`.
 
 ## Deep Reference
 
