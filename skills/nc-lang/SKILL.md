@@ -40,6 +40,17 @@ If `nc check` reports `E204_MISSING_CAPABILITY`, add the minimum required capabi
 - **`linear struct`:** move-only, must be consumed exactly once (`E219_USE_AFTER_MOVE`). Use for nonces, leases (`SecretLease`, `ConnLease`), and single-use assets.
 - **`secret[T]`:** cannot be printed, logged, or branched on directly (`E216`/`E217`/`E218`); zeroized on drop; compare with constant-time `ct_eq`.
 - **`untrusted[T]`:** network/CLI/AI outputs start tainted; cannot reach `Proc`, `FS.*`, or `Net.*` sinks (`E223_UNTRUSTED_SINK`) until validated.
+- **Validated Types:** nominal numeric newtypes (`i64`, `u8`, `u32`, `u64`, `f32`, `f64`) that discharge `untrusted[T]` at parse/check time without calling `trust(...)`:
+  ```nc
+  type UserId = i64 where self > 0
+  type Port   = i64 where self >= 1 && self <= 65535
+  // Discharge untrusted[str] or str directly (never wrap in trust(...)):
+  let id: UserId = UserId.parse(raw_id)?
+  let p: Port    = Port.new(raw_port)?
+  let lit: UserId = UserId(42)         // compile-time checked literal
+  let wide: UserId = UserId.from(p)    // compile-time subset widening
+  let n: i64 = id.raw()                // untainted base value
+  ```
 - **`canary[T]`:** honeytokens; cannot mix with `secret[T]` (`E224_CANARY_SECRET_MIX`).
 - **`#[no_heap]`:** forbids heap/RC allocations across the transitive call graph (`E262_NO_HEAP_VIOLATION`); pair with `-DNC_NO_HEAP=1` for link-time enforcement.
 
@@ -71,4 +82,4 @@ pub fn page_count(rows: i64) -> i64
 
 ## Deep Reference
 
-For the diagnostic code lookup table (`E203`–`E270`) and fixes, read [`references/diagnostics.md`](references/diagnostics.md) when resolving compiler errors.
+For the diagnostic code lookup table (`E203`–`E270`, `E4101`–`E4106`) and fixes, read [`references/diagnostics.md`](references/diagnostics.md) when resolving compiler errors.
