@@ -15,3 +15,5 @@
 - `nomancry-inprod/setup-nc`: Installer & GitHub Action (`audit-pr` gate)
 - `nomancry-inprod/ncp-benchmark`: Cross-language performance & security probe benchmarks
 - `nomancry-inprod/homebrew-tap` / `nomancry-inprod/scoop-bucket`
+
+- [ncp-demo](https://github.com/nomancry-inprod/ncp-demo): Local 6-service stack runner & live dashboard
