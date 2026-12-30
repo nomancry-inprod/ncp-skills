@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires nc v4.0.0+.
 metadata:
   author: nomancry-inprod
-  version: "4.0.0"
+  version: "4.3.0"
 ---
 
 # Nomancry (`nc`) Language & Safety Guide
@@ -68,7 +68,7 @@ pub fn page_count(rows: i64) -> i64
 - Supported derives: `#[derive(Json, OpenApi, Validate, Default, Hash, Ord, Row)]`
 - Built-in zero-import stdlib modules (15): `http_server`, `nc_reflex`, `env_config`, `http_security_headers`, `health_probe`, `idempotency_store`, `json_codec`, `http_router`, `cors_policy`, `http_problem`, `obs_log`, `openapi`, `pagination`, `rate_limit`, `cli_args`.
 
-## 5. `v4.0.0` Language & Runtime Features
+## 5. `v4.0`–`v4.3` Language & Runtime Features
 
 - **`defer <stmt>`:** contextual keyword executing cleanup statements in **LIFO** order on normal scope exit, `break`/`continue`, early `return`, and `?` propagation.
 - **Deterministic mocks (`provide`):** run code under thread-local mock capability handlers:
@@ -79,6 +79,9 @@ pub fn page_count(rows: i64) -> i64
   ```
 - **Native child processes:** pass argv as a vector to `proc_exec` or `proc_spawn` (direct `CreateProcessW` on Windows, `posix_spawnp` on POSIX; no shell/PowerShell wrapper). Use `proc_stop` to stop/collect a child by its NC token, and `fs_rmdir` to remove directories.
 - **Fast string builder (`StrBuf`):** use opaque-handle builtins `sb_new()`, `sb_with_cap(cap)`, `sb_reserve(sb, n)`, `sb_append(sb, s)`, `sb_append_i64(sb, n)`, `sb_len(sb)`, `sb_reset(sb)`, `sb_finish(sb)` (zero-copy into `nc_str`), and `sb_free(sb)` (pair with `defer sb_free(sb)`). String-literal `sb_append` lowers to compile-time-length `nc_sb_append_lit`. C99 runtime also uses AVX2-accelerated `nc_str_find_needle`.
+
+- **Zero-hop direct `await` vs concurrent `spawn`:** direct `await foo(args)` (when `foo` does not return `Task[T]`) executes directly on the current thread with zero heap allocation or thread-pool hop. Use `let t = spawn foo(args); ...; await t` whenever you want parallel execution on the work-stealing pool.
+- **O(1) `http_server` reactor:** `httpd_serve` uses `epoll` on Linux and `kqueue` on macOS/BSD (with `poll()`/`WSAPoll()` fallback on Windows), with zero `epoll_ctl` syscalls per keep-alive request and batched 64-event `epoll_wait` in `nc_reactor_poll*`.
 
 ## Deep Reference
 
