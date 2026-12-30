@@ -14,7 +14,7 @@ Consult this table only when fixing a compiler error. Prefer `--ai` JSON output 
 | `E217_SECRET_IN_CONTROL_FLOW` | Branch/match/index on `secret[T]` | Use constant-time selection |
 | `E219_USE_AFTER_MOVE` | Linear value used twice or dropped | Consume exactly once |
 | `E221_CAPABILITY_SCOPE_EXCEEDED` | Target outside declared scope | Narrow call target or update declared scope |
-| `E223_UNTRUSTED_SINK` | `untrusted[T]` passed to privileged sink | Validate with a `post` contract before trusting |
+| `E223_UNTRUSTED_SINK` | `untrusted[T]` passed to privileged sink | Discharge via a Validated Type (`T.parse(raw)?` / `T.new(x)?`) or validate before trusting |
 | `E224_CANARY_SECRET_MIX` | Mixing `canary[T]` and `secret[T]` | Keep honeytokens strictly separate |
 | `E260_TRAIT_BOUND_NOT_SATISFIED` | Generic arg missing trait impl | Implement required `trait` |
 | `E262_NO_HEAP_VIOLATION` | Allocation inside `#[no_heap]` fn | Remove `vec`/`map`/dynamic `str` concat or call |
@@ -23,3 +23,8 @@ Consult this table only when fixing a compiler error. Prefer `--ai` JSON output 
 | `E265_NON_FFI_SAFE_REPR_C` | Managed field in `#[repr(C)]` struct | Use C-ABI scalar/pointer fields only |
 | `E266_REGISTRY_SIGNATURE_REQUIRED` | Unsigned/tampered registry record on `nc lock` | Sign with `nc publish` or pass `--allow-unsigned-dev` (dev only) |
 | `E270_CONST_EVAL` | Invalid `const` initializer | Use pure constant expression without overflow |
+| `E4101_VALIDATED_LITERAL` | Compile-time literal violates validated type predicate | Use an in-domain literal or runtime `T.new(x)?` |
+| `E4102_UNSATISFIABLE_PREDICATE` | Validated type predicate has an empty domain | Fix contradictory bounds or modulo constraints |
+| `E4104_VALIDATED_BYPASS` | Direct struct literal or `trust(...)` passed to `T.parse`/`T.new` | Remove `trust(...)` and pass raw/tainted value directly to `T.parse`/`T.new` |
+| `E4105_VALIDATED_MISMATCH` | `Target.from(src)` where source domain is not a proven subset | Use `Target.new(src.raw())?` for runtime re-validation |
+| `E4106_INVALID_PREDICATE` | Unsupported type or expression in validated type `where` clause | Use numeric base type (`i64`/`u8`/`u32`/`u64`/`f32`/`f64`) with pure `self` predicates |
