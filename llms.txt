@@ -5,7 +5,7 @@
 ## Skills
 - [nc-setup](skills/nc-setup/SKILL.md): Install `nc` (`v4.4.0+`), configure C99 compilers, `setup-nc`, `nc_version` pinning, `NC_CACHE_DIR`, `nc init`, `nc.toml`, `nc.lock`.
 - [nc-lang](skills/nc-lang/SKILL.md): Core syntax, static capabilities (`uses [...]`), `defer <stmt>`, `provide { MemFs, FakeClock, MemEnv }`, native child processes, `linear struct`, `secret[T]`, `untrusted[T]`, Validated Types (`type T = i64 where ...`), `canary[T]`, `#[no_heap]`, contracts, 15 built-in stdlib modules, `E2xx` diagnostics.
-- [nc-tooling](skills/nc-tooling/SKILL.md): CLI workflows, `nc check`/`fix`/`explain`/`test`/`fuzz`/`prove`/`verify`/`bench`/`bindgen`/`make`, 17-tool `nc mcp` server, `nc lsp`, `nc dap`.
+- [nc-tooling](skills/nc-tooling/SKILL.md): CLI workflows, `nc check`/`fix`/`explain`/`test`/`fuzz`/`prove`/`verify`/`bench`/`bindgen`/`make`/`watch`/`gen client-ts`, `--target wasm32-browser --emit-ts`, 17-tool `nc mcp` server, `nc lsp`, `nc dap`.
 - [nc-ncp-stack](skills/nc-ncp-stack/SKILL.md): Pure-`.nc` reference cloud stack (`ncp-db`, `ncp-broker`, `ncp-vault`, `ncp-gateway`, `ncp-metrics`, `ncp-storage`, ports `:7432`–`:7437`).
 - [nc-release-security](skills/nc-release-security/SKILL.md): ML-DSA-65 signed registry, default-on `nc lock` verification (`E266`), `nc cap-diff`, `nc attest`, `--hardened`, `--os-sandbox`, `-DNC_NO_HEAP=1`.
 
@@ -13,6 +13,12 @@
 - `nomancry-inprod/nomancry`: Compiler & runtime (`v4.4.0+`)
 - `nomancry-inprod/registry`: ML-DSA-65 signed package index
 - `nomancry-inprod/setup-nc`: Installer & GitHub Action (`audit-pr` gate)
+- `nomancry-inprod/ncp-packages`: 103 standalone ecosystem packages
+- `nomancry-inprod/ncp-examples`: Standalone example projects & kits
+- `nomancry-inprod/ncp-products`: Standalone daemon products
+- `nomancry-inprod/ncp-deploy`: Docker / systemd / Kubernetes manifests
+- `nomancry-inprod/nc-playground`: Browser playground
+- `nomancry-inprod/nc-tasks-app`: Minimal starter app (`nc` API + WASM + React/TypeScript)
 - `nomancry-inprod/ncp-benchmark`: Cross-language performance & security probe benchmarks
 - `nomancry-inprod/homebrew-tap` / `nomancry-inprod/scoop-bucket`
 
