@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires nc v4.0.0+.
 metadata:
   author: nomancry-inprod
-  version: "4.3.0"
+  version: "4.4.0"
 ---
 
 # Nomancry (`nc`) Tooling & AI-Agent Loop
