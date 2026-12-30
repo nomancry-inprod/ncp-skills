@@ -1,6 +1,6 @@
 # ncp-skills
 
-> AI-ready Agent Skills (`SKILL.md`) for installing, writing, auditing, and shipping software in the Nomancry (`nc`) programming language (`v4.4.0+`).
+> AI-ready Agent Skills (`SKILL.md`) for installing, writing, auditing, and shipping software in the Nomancry (`nc`) programming language (`v4.4.0`, plus post-`v4.4.0` `main` Pythonic ergonomics & perf Waves 1-8).
 
 ## Skills
 - [nc-setup](skills/nc-setup/SKILL.md): Install `nc` (`v4.4.0+`), configure C99 compilers, `setup-nc`, `nc_version` pinning, `NC_CACHE_DIR`, `nc init`, `nc.toml`, `nc.lock`.
@@ -20,6 +20,6 @@
 - `nomancry-inprod/nc-playground`: Browser playground
 - `nomancry-inprod/nc-tasks-app`: Minimal starter app (`nc` API + WASM + React/TypeScript)
 - `nomancry-inprod/ncp-benchmark`: Cross-language performance & security probe benchmarks
-- `nomancry-inprod/homebrew-tap` / `nomancry-inprod/scoop-bucket`
-
+- `nomancry-inprod/homebrew-tap` / `nomancry-inprod/scoop-bucket`: macOS/Linux/Windows distribution
+- `nomancry-inprod/.github`: Org manifest (21 repos), reusable `docs-check.yml`, Starlight portal
 - [ncp-demo](https://github.com/nomancry-inprod/ncp-demo): Local 6-service stack runner & live dashboard
