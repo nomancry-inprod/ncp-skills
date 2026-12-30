@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires terminal access; internet access for initial install; a C99 compiler (Clang, GCC, MSVC, or Zig) for run/build/test/fuzz.
 metadata:
   author: nomancry-inprod
-  version: "4.4.0"
+  version: "0.0.41"
 ---
 
 # Nomancry (`nc`) Setup & Project Configuration
@@ -28,7 +28,7 @@ irm https://raw.githubusercontent.com/nomancry-inprod/setup-nc/main/install.ps1 
 **Package managers / source:**
 - Homebrew: `brew install nomancry-inprod/tap/nc`
 - Scoop (Windows): `scoop bucket add nomancry-inprod https://github.com/nomancry-inprod/scoop-bucket && scoop install nc`
-- Cargo (from source): `cargo install --locked --git https://github.com/nomancry-inprod/nomancry --tag v4.4.0 nc`
+- Cargo (from source): `cargo install --locked --git https://github.com/nomancry-inprod/nomancry --tag v0.0.41 nc`
 
 ## 2. Verify C Compiler & Environment
 
@@ -50,7 +50,7 @@ Minimal `nc.toml`:
 [package]
 name = "my_app"
 version = "0.1.0"
-nc_version = "4.4.0"   # optional: warns on mismatch; NC_AUTO_INSTALL=1 installs
+nc_version = "0.0.41"   # optional: warns on mismatch; NC_AUTO_INSTALL=1 installs
 entry = "src/main.nc"
 
 [policy]
@@ -74,7 +74,7 @@ allow_hosts = ["127.0.0.1", "localhost"]
 ```yaml
 - uses: nomancry-inprod/setup-nc@main
   with:
-    version: "v4.4.0"
+    version: "v0.0.41"
     verify-sha256: "true"
     audit-pr: "true"
     audit-base-ref: "origin/main"
