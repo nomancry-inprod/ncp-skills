@@ -16,6 +16,9 @@ Always use `--ai` for structured JSON diagnostics with `suggested_patch`:
 
 ```sh
 nc check --ai src/main.nc
+nc fix --preview --ai src/main.nc
+nc fix --safe --ai src/main.nc
+nc explain E223 --ai
 nc fmt src/main.nc
 nc test
 nc fuzz
@@ -23,6 +26,8 @@ nc prove src/main.nc
 nc verify --max-states 10000 --ai src/main.nc
 ```
 
+- **`nc fix --preview` / `nc fix --safe`:** deterministic zero-escalation self-repair (`let mut`, unwrapping redundant `trust(...)` in Validated Types, missing stdlib `import`, missing `mod <name>`). Re-verifies after patching and refuses to add capabilities (`E204`) or insert `trust(...)`/`declassify(...)` (`E223`/`E216`).
+- **`nc explain <CODE|--list> [--ai]`:** machine-readable explanation, bad/good examples, and AI guidance for diagnostic codes (`E102`–`E270`, `E4101`–`E4106`).
 - **`nc verify`:** bounded BFS concurrent state-space model checker (`--max-states <N>`, `--ai`).
 - **Incremental caching:** reuses `.pass` test-skip caches and function-level `fn-check/<sha256>.ok` caches under `NC_CACHE_DIR`.
 
