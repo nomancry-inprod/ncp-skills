@@ -2,7 +2,7 @@
 name: nc-tooling
 description: Use the Nomancry (nc) CLI toolchain, MCP server (17 tools), LSP, DAP, bindgen, scaffolding, fuzzing, formal proving, and benchmarking workflows. Use when checking, formatting, testing, fuzzing, proving, auditing, scaffolding, generating C bindings, or integrating nc mcp with AI agents.
 license: MIT
-compatibility: Requires nc v4.0.0+.
+compatibility: Requires nc v0.0.44+.
 metadata:
   author: nomancry-inprod
   version: "0.0.41"
@@ -29,7 +29,7 @@ nc verify --max-states 10000 --ai src/main.nc
 - **`nc fix --preview` / `nc fix --safe`:** deterministic zero-escalation self-repair (`let mut`, unwrapping redundant `trust(...)` in Validated Types, missing stdlib `import`, missing `mod <name>`). Re-verifies after patching and refuses to add capabilities (`E204`) or insert `trust(...)`/`declassify(...)` (`E223`/`E216`).
 - **`nc explain <CODE|--list> [--ai]`:** machine-readable explanation, bad/good examples, and AI guidance for diagnostic codes (`E102`–`E270`, `E4101`–`E4106`).
 - **`nc verify`:** bounded BFS concurrent state-space model checker (`--max-states <N>`, `--ai`).
-- **Direct & eval execution (post-`v0.0.41` `main`):** run `nc <file.nc>` directly or `nc -c "<expr>"` / `nc --eval "<expr>"` (forwards policy and sandbox flags cleanly).
+- **Direct & eval execution (`v0.0.44+`):** run `nc <file.nc>` directly or `nc -c "<expr>"` / `nc --eval "<expr>"` (forwards policy and sandbox flags cleanly).
 - **Fast dev builds & incremental caching:** `nc build` and `nc run` default to `-O0` for ~2.7x–5x faster edit-compile loops; pass `--release` for `-O2` production builds. Both compiler incremental caches (`fn-check/<sha256>.ok`, `.pass`) and precompiled runtime object caches honor `NC_CACHE_DIR`.
 
 ## 2. Scaffolding & C FFI Generation

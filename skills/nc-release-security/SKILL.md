@@ -2,7 +2,7 @@
 name: nc-release-security
 description: Sign, verify, publish, and harden Nomancry (nc) packages and binaries using ML-DSA-65, nc registry verify, nc cap-diff, nc attest, --hardened, --os-sandbox, and -DNC_NO_HEAP=1. Use when publishing to nomancry-inprod/registry, auditing supply-chain security, or building hardened production binaries.
 license: MIT
-compatibility: Requires nc v4.0.0+.
+compatibility: Requires nc v0.0.44+.
 metadata:
   author: nomancry-inprod
   version: "0.0.41"

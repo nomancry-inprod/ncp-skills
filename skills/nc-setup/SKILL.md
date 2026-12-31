@@ -28,7 +28,7 @@ irm https://raw.githubusercontent.com/nomancry-inprod/setup-nc/main/install.ps1 
 **Package managers / source:**
 - Homebrew: `brew install nomancry-inprod/tap/nc`
 - Scoop (Windows): `scoop bucket add nomancry-inprod https://github.com/nomancry-inprod/scoop-bucket && scoop install nc`
-- Cargo (from source): `cargo install --locked --git https://github.com/nomancry-inprod/nomancry --tag v0.0.41 nc`
+- Cargo (from source): `cargo install --locked --git https://github.com/nomancry-inprod/nomancry --tag v0.0.44 nc`
 
 ## 2. Verify C Compiler & Environment
 
@@ -74,7 +74,7 @@ allow_hosts = ["127.0.0.1", "localhost"]
 ```yaml
 - uses: nomancry-inprod/setup-nc@main
   with:
-    version: "v0.0.41"
+    version: "v0.0.44"
     verify-sha256: "true"
     audit-pr: "true"
     audit-base-ref: "origin/main"

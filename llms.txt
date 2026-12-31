@@ -1,16 +1,16 @@
 # ncp-skills
 
-> AI-ready Agent Skills (`SKILL.md`) for installing, writing, auditing, and shipping software in the Nomancry (`nc`) programming language (`v0.0.41`, plus post-`v0.0.41` `main` Pythonic ergonomics & perf Waves 1-8).
+> AI-ready Agent Skills (`SKILL.md`) for installing, writing, auditing, and shipping software in the Nomancry (`nc`) programming language (`v0.0.44`, including Pythonic ergonomics, WASM lowering, and perf Waves 1-9).
 
 ## Skills
-- [nc-setup](skills/nc-setup/SKILL.md): Install `nc` (`v0.0.41+`), configure C99 compilers, `setup-nc`, `nc_version` pinning, `NC_CACHE_DIR`, `nc init`, `nc.toml`, `nc.lock`.
+- [nc-setup](skills/nc-setup/SKILL.md): Install `nc` (`v0.0.44+`), configure C99 compilers, `setup-nc`, `nc_version` pinning, `NC_CACHE_DIR`, `nc init`, `nc.toml`, `nc.lock`.
 - [nc-lang](skills/nc-lang/SKILL.md): Core syntax, static capabilities (`uses [...]`), `defer <stmt>`, `provide { MemFs, FakeClock, MemEnv }`, native child processes, `linear struct`, `secret[T]`, `untrusted[T]`, Validated Types (`type T = i64 where ...`), `canary[T]`, `#[no_heap]`, contracts, 15 built-in stdlib modules, `E2xx` diagnostics.
 - [nc-tooling](skills/nc-tooling/SKILL.md): CLI workflows, `nc check`/`fix`/`explain`/`test`/`fuzz`/`prove`/`verify`/`bench`/`bindgen`/`make`/`watch`/`gen client-ts`, `--target wasm32-browser --emit-ts`, 17-tool `nc mcp` server, `nc lsp`, `nc dap`.
 - [nc-ncp-stack](skills/nc-ncp-stack/SKILL.md): Pure-`.nc` reference cloud stack (`ncp-db`, `ncp-broker`, `ncp-vault`, `ncp-gateway`, `ncp-metrics`, `ncp-storage`, ports `:7432`–`:7437`).
 - [nc-release-security](skills/nc-release-security/SKILL.md): ML-DSA-65 signed registry, default-on `nc lock` verification (`E266`), `nc cap-diff`, `nc attest`, `--hardened`, `--os-sandbox`, `-DNC_NO_HEAP=1`.
 
 ## Upstream Ecosystem
-- `nomancry-inprod/nomancry`: Compiler & runtime (`v0.0.41+`)
+- `nomancry-inprod/nomancry`: Compiler & runtime (`v0.0.44+`)
 - `nomancry-inprod/registry`: ML-DSA-65 signed package index
 - `nomancry-inprod/setup-nc`: Installer & GitHub Action (`audit-pr` gate)
 - `nomancry-inprod/ncp-packages`: 103 standalone ecosystem packages

@@ -2,7 +2,7 @@
 name: nc-lang
 description: Write, refactor, and debug idiomatic Nomancry (.nc) source code with static capabilities, linear types, secret/untrusted taint tracking, contracts, and no_heap checks. Use when authoring or fixing .nc files, diagnosing E2xx compiler errors, or using built-in stdlib modules.
 license: MIT
-compatibility: Requires nc v4.0.0+.
+compatibility: Requires nc v0.0.44+.
 metadata:
   author: nomancry-inprod
   version: "0.0.41"
@@ -83,12 +83,12 @@ pub fn page_count(rows: i64) -> i64
 - **Zero-hop direct `await` vs concurrent `spawn`:** direct `await foo(args)` (when `foo` does not return `Task[T]`) executes directly on the current thread with zero heap allocation or thread-pool hop. Use `let t = spawn foo(args); ...; await t` whenever you want parallel execution on the work-stealing pool.
 - **O(1) `http_server` reactor:** `httpd_serve` uses `epoll` on Linux and `kqueue` on macOS/BSD (with `poll()`/`WSAPoll()` fallback on Windows), with zero `epoll_ctl` syscalls per keep-alive request and batched 64-event `epoll_wait` in `nc_reactor_poll*`.
 
-## 6. Post-`v0.0.41` `main` Features (Unreleased)
+## 6. `v0.0.44` Pythonic Ergonomics & Performance Features
 
-Available on `nomancry` `main` after `v0.0.41` (landed through PR #86):
+Available in `nomancry` `v0.0.44+`:
 
-- **Pythonic syntax:** `with` context manager (contextual keyword backed by `defer`), list comprehensions and range comprehensions, UB-free type-aware negative indexing for `vec[T]`, map/dict literals (`{ k: v, ... }`), pure-const default parameters and keyword arguments, and tuple return types, literals, and `let` destructuring.
-- **Runtime performance (Waves 1-8):** stack-formatted literal keys, hash reuse across `get`/`set`, speculative JSON fast paths with safe fallback, runtime CPUID AES-NI dispatch, inline-metadata string slab, fused map slot upsert, and single-load SwissTable group probes.
+- **Pythonic syntax & builtins:** `with` context manager (contextual keyword backed by `defer`), list/range/dict comprehensions, UB-free `vec`/`str` slicing (`xs[a:b:c]`) and negative indexing, `map[k]`/`map[k]=v`, map/dict literals (`{ k: v, ... }`), `in`/`not in`, chained comparisons, inline ternary, `elif`, `**` power operator, pure-const default parameters and keyword arguments, tuple return types/literals/`let` destructuring, `vec.append`/`extend`, Pythonic `str` methods, and builtins (`len`, `sum`, `min`, `max`, `abs`, `any`, `all`, `sorted`, `reversed`, `enumerate`, `zip`, `range`, `str`, `int`, `float`, `bool`).
+- **Runtime performance (Waves 1-9):** stack-formatted literal keys, hash reuse across `get`/`set`, speculative JSON fast paths with safe fallback, runtime CPUID AES-NI dispatch, inline-metadata string slab, fused map slot upsert (no double-probing), and single-load SwissTable group probes.
 
 ## Deep Reference
 

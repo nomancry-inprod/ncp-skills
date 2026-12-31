@@ -2,7 +2,7 @@
 name: nc-ncp-stack
 description: Navigate, build, test, and modify the 6 pure-.nc reference infrastructure daemons (ncp-db, ncp-broker, ncp-vault, ncp-gateway, ncp-metrics, ncp-storage). Use when working inside any ncp-* repository or connecting services across ports 7432-7437.
 license: MIT
-compatibility: Requires nc v4.0.0+.
+compatibility: Requires nc v0.0.44+.
 metadata:
   author: nomancry-inprod
   version: "0.0.41"
