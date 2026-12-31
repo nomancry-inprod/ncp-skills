@@ -21,5 +21,6 @@
 - `nomancry-inprod/nc-tasks-app`: Minimal starter app (`nc` API + WASM + React/TypeScript)
 - `nomancry-inprod/ncp-benchmark`: Cross-language performance & security probe benchmarks
 - `nomancry-inprod/homebrew-tap` / `nomancry-inprod/scoop-bucket`: macOS/Linux/Windows distribution
-- `nomancry-inprod/.github`: Org manifest (21 repos), reusable `docs-check.yml`, Starlight portal
+- `nomancry-inprod/nc-os`: Bare-metal x86_64 AI OS kernel (`v0.26.0`, Strict ISO C99 + GAS Assembly)
+- `nomancry-inprod/.github`: Org manifest (22 repos), reusable `docs-check.yml`, Starlight portal
 - [ncp-demo](https://github.com/nomancry-inprod/ncp-demo): Local 6-service stack runner & live dashboard
